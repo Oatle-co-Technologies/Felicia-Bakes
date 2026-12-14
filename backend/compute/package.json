@@ -1,0 +1,23 @@
+{
+  "name": "felicia-bakes-compute-staging",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "deploy:staging": "prisma deploy --environment staging",
+    "build:production": "node build.mjs production",
+    "deploy:production": "prisma deploy --entry production.module.ts --environment production"
+  },
+  "devDependencies": {
+    "@prisma/composer": "0.42.0",
+    "@prisma/composer-prisma-cloud": "0.42.0",
+    "bun": "1.4.5",
+    "pg": "8.22.0",
+    "prisma": "8.0.0-rc.42",
+    "zod": "4.4.3"
+  },
+  "allowScripts": {
+    "bun@1.4.5": true,
+    "esbuild@0.28.2": true
+  }
+}
