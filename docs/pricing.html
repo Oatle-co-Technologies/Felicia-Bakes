@@ -100,7 +100,7 @@
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/base.css">
     <link rel="stylesheet" href="styles/medium.css">
-    <link rel="stylesheet" href="styles/mobile.css">
+    <link rel="stylesheet" href="styles/mobile.css?v=20261214-menu">
 
 </head>
 
@@ -110,6 +110,13 @@
     <a class="logo" href="index.html" aria-label="Felicia Bakes home">
       <img src="images/felicia-bakes-logo.png" alt="">
     </a>
+
+    <button class="hamburger" id="hamburger" type="button" aria-label="Open menu"
+            aria-controls="mobileNav" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
 
     <nav class="navigation" id="mobileNav">
       <a href="index.html" class="nav-link">Home</a>
@@ -138,11 +145,6 @@
     </a>
 </div>
 
-  <div class="hamburger" id="hamburger" aria-label="Open menu">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
 </div>
 </header>
 
@@ -456,7 +458,7 @@
 <p>&copy; 2026 Felicia Bakes. All rights reserved.</p>
 
 </footer>
-    <script src="scripts/hamburger.js"></script>
+    <script src="scripts/hamburger.js?v=20261214-menu"></script>
 
 
 </body>

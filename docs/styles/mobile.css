@@ -43,17 +43,26 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
     gap: 4px;
 
-    width: 24px;
-    height: 24px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
 
     position: absolute;
-    left: 16px;
-    top: 20px;
+    left: 4px;
+    top: 10px;
 
     z-index: 1200;
     cursor: pointer;
+  }
+
+  .hamburger:focus-visible {
+    outline: 2px solid #574a7e;
+    outline-offset: 2px;
   }
 
   .hamburger span {
