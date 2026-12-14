@@ -40,86 +40,38 @@ document.getElementById("review-design").textContent =
 
 const orderSummary = document.getElementById("order-summary");
 
-let summaryHTML = "";
+function addSummaryItem(title, fields) {
+    const item = document.createElement("div");
+    item.className = "summary-item";
+    const heading = document.createElement("h4");
+    heading.textContent = title;
+    item.append(heading);
 
+    for (const [label, value] of fields) {
+        const row = document.createElement("p");
+        const name = document.createElement("strong");
+        name.textContent = `${label}:`;
+        row.append(name, ` ${value}`);
+        item.append(row);
+    }
 
-
-// ---------- Cake ----------
-
-if (quoteRequest.products.cake.selected) {
-
-    summaryHTML += `
-        <div class="summary-item">
-
-            <h4>Cake</h4>
-
-            <p><strong>Flavour:</strong> ${quoteRequest.products.cake.flavour}</p>
-            <p><strong>Finish:</strong> ${quoteRequest.products.cake.finish}</p>
-            <p><strong>Size:</strong> ${quoteRequest.products.cake.size}</p>
-
-        </div>
-    `;
-
+    orderSummary.append(item);
 }
 
+const { cake, cupcakes, miniCakes, cookies } = quoteRequest.products;
 
-
-// ---------- Cupcakes ----------
-
-if (quoteRequest.products.cupcakes.selected) {
-
-    summaryHTML += `
-        <div class="summary-item">
-
-            <h4>Cupcakes</h4>
-
-            <p><strong>Style:</strong> ${quoteRequest.products.cupcakes.style}</p>
-            <p><strong>Quantity:</strong> ${quoteRequest.products.cupcakes.quantity}</p>
-
-        </div>
-    `;
-
+if (cake.selected) {
+    addSummaryItem("Cake", [["Flavour", cake.flavour], ["Finish", cake.finish], ["Size", cake.size]]);
 }
-
-
-
-// ---------- Mini Cakes ----------
-
-if (quoteRequest.products.miniCakes.selected) {
-
-    summaryHTML += `
-        <div class="summary-item">
-
-            <h4>Mini Cakes</h4>
-
-            <p><strong>Flavour:</strong> ${quoteRequest.products.miniCakes.flavour}</p>
-            <p><strong>Quantity:</strong> ${quoteRequest.products.miniCakes.quantity}</p>
-
-        </div>
-    `;
-
+if (cupcakes.selected) {
+    addSummaryItem("Cupcakes", [["Style", cupcakes.style], ["Quantity", cupcakes.quantity]]);
 }
-
-
-
-// ---------- Cookies ----------
-
-if (quoteRequest.products.cookies.selected) {
-
-    summaryHTML += `
-        <div class="summary-item">
-
-            <h4>Gourmet Cookies</h4>
-
-            <p><strong>Flavour:</strong> ${quoteRequest.products.cookies.flavour}</p>
-            <p><strong>Quantity:</strong> ${quoteRequest.products.cookies.quantity}</p>
-
-        </div>
-    `;
-
+if (miniCakes.selected) {
+    addSummaryItem("Mini Cakes", [["Flavour", miniCakes.flavour], ["Quantity", miniCakes.quantity]]);
 }
-
-orderSummary.innerHTML = summaryHTML;
+if (cookies.selected) {
+    addSummaryItem("Gourmet Cookies", [["Flavour", cookies.flavour], ["Quantity", cookies.quantity]]);
+}
 
 
 
@@ -163,7 +115,7 @@ function buildOrderPayload() {
     };
 }
 
-function openWhatsApp(orderNumber) {
+function whatsAppUrl(orderNumber) {
 
     let message = `Hello Felicia! I'd like to request a quote.\n\n`;
     message += `*Order Number:* ${orderNumber}\n\n`;
@@ -205,49 +157,57 @@ function openWhatsApp(orderNumber) {
 
     const phoneNumber = "27813315267";
 
-    window.open(
-        `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
-        "_blank"
-    );
+    return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 }
 
+function showConfirmation(orderNumber, focusLink = false) {
+    const tracking = document.createElement("p");
+    const number = document.createElement("strong");
+    number.textContent = `Your tracking number is ${orderNumber}.`;
+    tracking.append(number, " Please save it to track your order.");
+
+    const link = document.createElement("a");
+    link.className = "cta-button";
+    link.href = whatsAppUrl(orderNumber);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Open WhatsApp with Order Number";
+
+    orderConfirmation.replaceChildren(tracking, link);
+    orderConfirmation.hidden = false;
+    submitButton.remove();
+    if (focusLink) link.focus();
+}
+
+const existingOrderNumber = localStorage.getItem("quoteOrderNumber");
+if (existingOrderNumber) showConfirmation(existingOrderNumber);
+
 submitButton.addEventListener("click", async () => {
-    const existingOrderNumber = localStorage.getItem("quoteOrderNumber");
-
-    if (existingOrderNumber) {
-        openWhatsApp(existingOrderNumber);
-        return;
-    }
-
     submitButton.disabled = true;
-    submitButton.textContent = "Creating your order...";
+    submitButton.textContent = "Saving your request…";
+    orderConfirmation.hidden = true;
 
     try {
-        const response = await fetch("https://felicia-bakes-backend.onrender.com/orders", {
+        const response = await fetch("https://gysxox0q4qvsh4b6tql4gs0r.fra.prisma.build/orders", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(buildOrderPayload())
         });
         const data = await response.json();
 
-        if (!response.ok) {
-            throw new Error(data.message || "Could not create your order.");
+        if (!response.ok || typeof data.orderNumber !== "string" || !data.orderNumber.trim()) {
+            throw new Error("The order API did not return a tracking number.");
         }
 
         localStorage.setItem("quoteOrderNumber", data.orderNumber);
-        orderConfirmation.hidden = false;
-        orderConfirmation.innerHTML = `<p><strong>Your tracking number is ${data.orderNumber}.</strong></p><p>Please save it to track your order.</p>`;
-        submitButton.textContent = "Open WhatsApp with Order Number";
-        submitButton.disabled = false;
-        openWhatsApp(data.orderNumber);
+        showConfirmation(data.orderNumber, true);
     } catch (error) {
         console.error(error);
         orderConfirmation.hidden = false;
-        orderConfirmation.textContent = "We could not create your order. Please try again.";
-        submitButton.textContent = "Send Quote Request via WhatsApp";
+        orderConfirmation.textContent = "We could not save your request. Please try again.";
+        submitButton.textContent = "Save Quote Request";
         submitButton.disabled = false;
     }
-
 });
 
 });

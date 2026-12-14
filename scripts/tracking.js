@@ -85,7 +85,7 @@ button.addEventListener("click", async () => {
 
   try {
     const response = await fetch(
-      `https://felicia-bakes-backend.onrender.com/track/${encodeURIComponent(orderNumber)}`
+      `https://gysxox0q4qvsh4b6tql4gs0r.fra.prisma.build/track/${encodeURIComponent(orderNumber)}`
     );
 
     if (!response.ok) {
@@ -109,15 +109,17 @@ button.addEventListener("click", async () => {
       statusClass = "status-ready";
     }
 
-    // ✨ Pretty result with animation
-    result.innerHTML = `
-      <div class="track-result">
-        <p><strong>Order Number:</strong> ${data.orderNumber}</p>
-        <span class="status-badge ${statusClass}">
-          ${data.status}
-        </span>
-      </div>
-    `;
+    const card = document.createElement("div");
+    card.className = "track-result";
+    const order = document.createElement("p");
+    const label = document.createElement("strong");
+    label.textContent = "Order Number:";
+    order.append(label, ` ${data.orderNumber}`);
+    const badge = document.createElement("span");
+    badge.classList.add("status-badge", statusClass);
+    badge.textContent = data.status;
+    card.append(order, badge);
+    result.replaceChildren(card);
     renderOrderProgress(data.status);
   } catch (error) {
     console.error(error);

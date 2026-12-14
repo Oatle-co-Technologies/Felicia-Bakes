@@ -1,26 +1,502 @@
-<!doctype html>
-<html lang="en-ZA">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maintenance | Felicia Bakes</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #fff1f5;
-      color: #442030;
-      font-family: Georgia, serif;
-    }
-    main { max-width: 46rem; padding: 2rem; text-align: center; }
-    h1 { margin: 0; font-size: clamp(2rem, 6vw, 4rem); line-height: 1.15; font-weight: 500; }
-  </style>
+
+    <!-- Character Encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser Compatibility -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Page Title -->
+    <title>Request a Custom Cake Quote | Felicia Bakes Centurion</title>
+
+    <!-- SEO -->
+    <meta name="description"
+          content="Request a custom cake quote from Felicia Bakes in Centurion. Choose your cake, cupcakes, mini treats or gourmet cookies and tell us about your design.">
+
+    <meta name="keywords"
+          content="order custom cake Centurion, cake quote Centurion, birthday cake order, bento cake order, custom cupcakes Centurion, Felicia Bakes">
+
+    <meta name="author" content="Oatle Technologies">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical"
+          href="https://feliciabakes.co.za/request-quote.html">
+
+    <!-- Theme Colour -->
+    <meta name="theme-color" content="#ffc7d7">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+
+    <meta property="og:title"
+          content="Order a Custom Cake | Felicia Bakes">
+
+    <meta property="og:description"
+          content="Request a personalised quote for your custom cake, cupcakes, mini treats or gourmet cookies in Centurion.">
+
+    <meta property="og:url"
+          content="https://feliciabakes.co.za/request-quote.html">
+
+    <meta property="og:image"
+          content="https://feliciabakes.co.za/images/bento_diy_box.webp">
+
+    <meta property="og:image:alt"
+          content="Felicia Bakes Custom Cake">
+
+    <meta property="og:site_name"
+          content="Felicia Bakes">
+
+    <meta property="og:locale"
+          content="en_ZA">
+
+    <!-- Twitter/X -->
+    <meta name="twitter:card"
+          content="summary_large_image">
+
+    <meta name="twitter:title"
+          content="Order a Custom Cake | Felicia Bakes">
+
+    <meta name="twitter:description"
+          content="Request a personalised quote for your custom cake order in Centurion.">
+
+    <meta name="twitter:image"
+          content="https://feliciabakes.co.za/images/bento_diy_box.webp">
+
+    <!-- Favicon -->
+    <link rel="icon"
+          type="image/png"
+          href="images/felicia-bakes-logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@100;200;300;400;500;600;700&family=Istok+Web:wght@400;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Boxicons -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Swiper -->
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles/normalize.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/medium.css">
+    <link rel="stylesheet" href="styles/mobile.css">
+
 </head>
+
 <body>
-  <main>
-    <h1>The website is currently under maintenance.</h1>
-  </main>
+  <header class="header">
+  <div class="header-top">
+    <div class="logo">
+      <img src="images/felicia-bakes-logo.png" alt="Felicia Bakes Logo">
+    </div>
+
+    <nav class="navigation" id="mobileNav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+      <a href="request-quote.html" class="nav-link">Request Quote</a>
+      <a href="tracking.html" class="nav-link">Track Order</a>
+    </nav>
+
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+      <a href="mailto:info@feliciabakes.co.za">
+        <i class="fa-solid fa-envelope"></i>
+    </a>
+    </div>
+  </div>
+
+  <div class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</header>
+
+  <main class="form-page">
+
+    <!-- ====================================== -->
+    <!-- PAGE INTRO -->
+    <!-- ====================================== -->
+
+   <section class="form-section">
+
+    <!-- ====================================== -->
+<!-- CUSTOMER DETAILS -->
+<!-- ====================================== -->
+
+<section class="form-section">
+
+    <h2>1. Your Details</h2>
+
+    <p class="section-intro">
+        Tell us how to contact you about your quote.
+    </p>
+
+    <div class="form-group">
+
+        <label for="full-name">
+            Full Name
+        </label>
+
+        <input
+            type="text"
+            id="full-name"
+            name="full-name"
+            placeholder="Enter your full name"
+            required>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="contact-number">
+            Contact Number
+        </label>
+
+        <input
+            type="tel"
+            id="contact-number"
+            name="contact-number"
+            placeholder="e.g. 081 234 5678"
+            required>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="email">
+            Email Address (Optional)
+        </label>
+
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email address"
+            required>
+
+    </div>
+
+</section>
+
+    <h2>2. Your Order</h2>
+
+    <p class="section-intro">
+        Select everything you'd like to order. You can choose more than one item.
+    </p>
+
+    <!-- ====================================== -->
+    <!-- PRODUCTS -->
+    <!-- ====================================== -->
+
+    <div class="form-group">
+
+        <label>Products</label>
+
+        <div class="checkbox-group">
+
+            <label class="checkbox-item">
+                <input type="checkbox"
+                       id="cake-checkbox"
+                       name="product-type"
+                       value="cake">
+
+                <span>Cakes</span>
+            </label>
+
+            <label class="checkbox-item">
+                <input type="checkbox"
+                       id="cupcake-checkbox"
+                       name="product-type"
+                       value="cupcakes">
+
+                <span>Cupcakes</span>
+            </label>
+
+            <label class="checkbox-item">
+                <input type="checkbox"
+                       id="mini-cake-checkbox"
+                       name="product-type"
+                       value="mini-cakes">
+
+                <span>Mini Cakes</span>
+            </label>
+
+            <label class="checkbox-item">
+                <input type="checkbox"
+                       id="cookie-checkbox"
+                       name="product-type"
+                       value="gourmet-cookies">
+
+                <span>Gourmet Cookies</span>
+            </label>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ====================================== -->
+    <!-- CAKE DETAILS -->
+    <!-- ====================================== -->
+
+    <div class="product-group" id="cake-options">
+
+        <h3>Cake Details</h3>
+
+        <div class="form-group">
+
+            <label for="flavour">Cake Flavour</label>
+
+            <select id="flavour" name="flavour">
+
+                <option value="selectoption">Select Flavour</option>
+
+                <option value="vanilla">Classic Vanilla</option>
+                <option value="chocolate">Classic Chocolate</option>
+                <option value="red-velvet">Red Velvet</option>
+                <option value="carrot">Carrot Cake</option>
+                <option value="lotus-biscoff">Lotus Biscoff</option>
+                <option value="cinnamon">Cinnamon</option>
+                <option value="lemon-rasberry">Lemon & Raspberry</option>
+                <option value="cookies-cream">Cookies & Cream</option>
+                <option value="chocolate-caramel">Chocolate & Caramel</option>
+                <option value="vanilla-caramel">Vanilla & Caramel</option>
+                <option value="coffee-salted-caramel">Coffee & Salted Caramel</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="design-type">Cake Finish</label>
+
+            <select id="design-type" name="design-type">
+
+                <option value="selectoption">Select Finish</option>
+
+                <option value="fondant">Fondant</option>
+                <option value="buttercream">Buttercream</option>
+                <option value="icing">Icing</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="cake-size">Cake Size</label>
+
+            <select id="cake-size" name="cake-size">
+
+                <option value="selectoption">Select Size</option>
+
+                <option value="small">Small</option>
+                <option value="medium">Medium</option>
+                <option value="large">Large</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ====================================== -->
+    <!-- CUPCAKE DETAILS -->
+    <!-- ====================================== -->
+
+    <div class="product-group" id="cupcake-options">
+
+        <h3>Cupcake Details</h3>
+
+        <div class="form-group">
+
+            <label for="cupcake-topping">Cupcake Style</label>
+
+            <select id="cupcake-topping" name="cupcake-topping">
+
+                <option value="">Select Style</option>
+
+                <option value="simpleSwirl">Simple Swirl</option>
+                <option value="bespoke">Bespoke</option>
+                <option value="ediblePrint">Edible Print</option>
+                <option value="acrylicTopper">Acrylic Topper</option>
+                <option value="fondant">Fondant</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="cupcake-quantity">Number of Cupcakes</label>
+
+            <input type="number"
+                   id="cupcake-quantity"
+                   name="cupcake-quantity"
+                   min="0"
+                   value="0">
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ====================================== -->
+    <!-- MINI CAKES -->
+    <!-- ====================================== -->
+
+    <div class="product-group" id="mini-cake-options">
+
+        <h3>Mini Cake Details</h3>
+
+        <div class="form-group">
+
+            <label for="mini-cake-flavour">Mini Cake Flavour</label>
+
+            <select id="mini-cake-flavour"
+                    name="mini-cake-flavour">
+
+                <option value="">Select Flavour</option>
+
+                <option value="cookies-cream">Cookies &amp; Cream</option>
+                <option value="lotus-biscoff">Lotus Biscoff</option>
+                <option value="red-velvet">Red Velvet</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="mini-cake-quantity">Number of Mini Cakes</label>
+
+            <input type="number"
+                   id="mini-cake-quantity"
+                   name="mini-cake-quantity"
+                   min="0"
+                   value="0">
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ====================================== -->
+    <!-- GOURMET COOKIES -->
+    <!-- ====================================== -->
+
+    <div class="product-group" id="cookie-options">
+
+        <h3>Gourmet Cookie Details</h3>
+
+        <div class="form-group">
+
+            <label for="cookie-flavour">Cookie Flavour</label>
+
+            <select id="cookie-flavour"
+                    name="cookie-flavour">
+
+                <option value="">Select Flavour</option>
+
+                <option value="cookies-cream">Cookies &amp; Cream</option>
+                <option value="lotus-biscoff">Lotus Biscoff</option>
+                <option value="red-velvet">Red Velvet</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="cookie-quantity">Number of Cookies</label>
+
+            <input type="number"
+                   id="cookie-quantity"
+                   name="cookie-quantity"
+                   min="0"
+                   value="0">
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ====================================== -->
+    <!-- DESIGN -->
+    <!-- ====================================== -->
+
+    <div class="form-group">
+
+        <label for="design">
+            Describe Your Design
+        </label>
+
+        <textarea id="design"
+                  name="design"
+                  rows="5"
+                  placeholder="Tell us about your theme, colours, inspiration or any special requests."
+                  required></textarea>
+
+    </div>
+
+    <button
+    type="button"
+    id="review-order-btn"
+    class="cta-button">
+    Review Your Order
+</button>
+
+</section>
+
+</main>
+
+  <footer class="footer">
+    <div class="footer__logo">
+      <img src="images/felicia-bakes-logo.png"  alt="Felicia Bakes Logo">
+    </div>
+
+    <div class="footer-icons">
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="mailto:info@feliciabakes.co.za">
+        <i class="fa-solid fa-envelope"></i>
+    </a>
+    </div>
+
+    <p>&copy; 2026 Felicia Bakes. All rights reserved.</p>
+</footer>
+  <script src="scripts/hamburger.js"></script>
+
+  <script src="scripts/request-quote.js"></script>
 </body>
 </html>
